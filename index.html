@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Careers | RAJASEKHARGOTILAFACTORY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+    }
+    header {
+      background: #0a66c2;
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 6px 0 0; opacity: .9; font-size: 13px; }
+
+    main {
+      max-width: 520px;
+      margin: 24px auto 64px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      padding: 18px;
+    }
+
+    h2 { margin: 0 0 10px; font-size: 18px; }
+    .hint { color: #6b7280; font-size: 13px; margin-bottom: 14px; }
+
+    label { display: block; font-size: 13px; margin: 10px 0 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .skills label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #0a66c2;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(1px); }
+
+    .status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 14px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      header h1 { font-size: 18px; }
+      main { margin-top: 16px; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RAJASEKHAR GOTILA FACTORY ki miku swagtham..</h1>
+    <p>career minginda aithe join avandi rajasekhar gotila factory</p>
+  </header>
+
+  <main>
+    <!-- PAGE 1 : APPLICATION FORM -->
+    <div class="card" id="formPage">
+      <h2>Job Application</h2>
+      <div class="hint">Please ensure all details are accurate before submission.</div>
+
+      <form id="jobForm">
+        <label>Full Name</label>
+        <input required placeholder="Your full ilegal name" />
+
+        <div class="row">
+          <div>
+            <label>Email Address</label>
+            <input type="email" required placeholder="name@example.com" />
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input type="tel" required placeholder="10-digit mobile number" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Position Applied For</label>
+            <select required>
+              <option value="">Select a role</option>
+              <option>Gotila developer</option>
+              <option>Gotilu dengi povataniki</option>
+              <option>Gotila markrting agent</option>
+            </select>
+          </div>
+          <div>
+            <label>Experience</label>
+            <input type="number" min="0" max="40" required placeholder="e.g., 2" />
+          </div>
+        </div>
+
+        <label>Primary Skills</label>
+        <div class="skills">
+          <label><input type="checkbox" /> pro in gotilu dengi povatam</label>
+          <label><input type="checkbox" /> nannu pichodini anukunnavu kadhu...</label>
+          <label><input type="checkbox" /> gotila atta baga adutha</label>
+        </div>
+
+        <label>Why should we hire you?</label>
+        <textarea required placeholder="Briefly explain your suitability for the role"></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+
+    <!-- PAGE 2 : RESPONSE PAGE -->
+    <div class="card" id="resultPage" style="display:none; text-align:center;">
+      <h2>Application Status</h2>
+      <p class="hint">Thank you for applying at RAJASEKHAR GOTILA FACTORY</p>
+      <div id="finalResponse" style="font-size:16px; margin:20px 0;"></div>
+      <button onclick="location.reload()">Apply Again</button>
+      <footer style="margin-top:16px;">Welcome to RAJASEKHAR GOTILA FACTORY.</footer>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('jobForm');
+    const formPage = document.getElementById('formPage');
+    const resultPage = document.getElementById('resultPage');
+    const finalResponse = document.getElementById('finalResponse');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Fake processing delay
+      formPage.style.display = 'none';
+      resultPage.style.display = 'block';
+      finalResponse.textContent = 'Submitting application…';
+
+      setTimeout(() => {
+        const responses = [
+          '❌ Chadhuvuko ra pukaa… QIS anatru ra beteyy,✅ Mee application HR ki vellindi. HR ippudu nidra pothunadu.',
+        ];
+        finalResponse.textContent = responses[Math.floor(Math.random() * responses.length)];
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
